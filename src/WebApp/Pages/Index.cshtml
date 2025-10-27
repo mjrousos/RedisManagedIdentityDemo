@@ -1,0 +1,18 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>This page demonstrates using IDistributedCache (backed by Redis) to cache a single random integer for 1 minute.</p>
+</div>
+
+<p>
+    Number: <strong>@Model.CachedNumber</strong><br />
+    Source: @(Model.IsFromCache ? "Cache (hit)" : "Generated (cache miss; stored)")<br />
+    Will expire (absolute) 1 minute after creation.
+</p>
+
+<p>Refresh within a minute to see a cache hit; wait &gt;1 minute to see a new number.</p>
